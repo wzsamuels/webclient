@@ -29,4 +29,5 @@ export interface Line {
   text: string; // The rest of the text
   channelName?: string; // Optional channel name if present
   color?: string; // Color is now just for the channel name
+  isStatus?: boolean; // A message from this client about the connection, not from the MUD
 }

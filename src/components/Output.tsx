@@ -12,6 +12,10 @@ const convertUrlsToLinks = (text: string): string => {
 };
 
 const TextWithLinks: React.FC<{ line: Line, settings: Settings }> = ({ line, settings }) => {
+  if (line.isStatus) {
+    return <div className='my-1 text-yellow-700 dark:text-yellow-500'>{line.text}</div>;
+  }
+
   const escapedText = escapeAngleBrackets(line.text);
   const htmlContentWithLinks = convertUrlsToLinks(escapedText);
   const sanitizedHtml = DOMPurify.sanitize(htmlContentWithLinks, {
