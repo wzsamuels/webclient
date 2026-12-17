@@ -29,6 +29,18 @@ export default function Home() {
 
     return () => clearInterval(interval);
   })
+
+  // Ask before leaving the page while connected, in case it's an accidental
+  // back, forward or close. The browser decides what the prompt says.
+  useEffect(() => {
+    if (!connected) return;
+    const confirmLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = true; // For older browsers
+    };
+    window.addEventListener("beforeunload", confirmLeaving);
+    return () => window.removeEventListener("beforeunload", confirmLeaving);
+  }, [connected])
   
   return (
     <div className={`${settings.theme}`} style={{fontFamily: `${settings.font}`}}>
