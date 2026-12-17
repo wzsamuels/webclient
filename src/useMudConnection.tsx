@@ -55,8 +55,8 @@ const TICK_INTERVAL = 10000;
 const SLEEP_GAP = 90000; // Browsers slow timers in background tabs to one a minute, so allow for that
 const LOCAL_CAUSE_WINDOW = 120000; // How long a local problem can explain a disconnect
 
-let channelColorAssignments: { [channel: string]: string } = {};
-let colorUsage: string[] = [];
+const channelColorAssignments: { [channel: string]: string } = {};
+const colorUsage: string[] = [];
 
 // Define a type for the hook's return value
 interface UseMudConnectionReturn {
@@ -80,6 +80,8 @@ const createSession = (): MudSession => ({
   token: Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join(''),
   received: 0,
 });
+
+const pageLoadedAt = Date.now();
 
 // If the page was just reloaded, pick up the session it had. It's only stored
 // while the page is unloading, so that a duplicated tab doesn't get a copy.
@@ -105,9 +107,9 @@ const useMudConnection = (): UseMudConnectionReturn => {
   const session = useRef<MudSession | null>(reloadedSession);
   // How we lost it, until we're connected to the MUD again
   const disconnect = useRef<{ cause: string, at: number } | null>(
-    reloadedSession && { cause: 'page-reload', at: Date.now() }
+    reloadedSession && { cause: 'page-reload', at: pageLoadedAt }
   );
-  const lastTick = useRef(Date.now());
+  const lastTick = useRef(pageLoadedAt);
   const localProblem = useRef<{ cause: LocalCause, at: number } | null>(null);
 
   const addStatusLine = (text: string) => {
