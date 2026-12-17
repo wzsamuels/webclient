@@ -12,7 +12,7 @@ export default function Home() {
   const {sendMessage, lines, connected, reconnect} = useMudConnection();
   const [settings, setSettings] = useState<Settings>(() => {
     const theme = localStorage.getItem("theme") ?? "dark";
-    const color = localStorage.getItem("color") ? Boolean(localStorage.getItem("color")) : true;
+    const color = localStorage.getItem("color") !== "false"; // On unless turned off
     const font = localStorage.getItem("font") ?? "DejaVu Mono";
 
     return ({fontSize: 1, theme: theme, colorChannels: color, font})
