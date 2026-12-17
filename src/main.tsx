@@ -1,13 +1,19 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
-import '@fontsource-variable/roboto-mono';
-import '@fontsource/vt323';
+// The list of fonts to choose from is in fonts.ts
 import '@fontsource/anonymous-pro';
-import '@fontsource-variable/azeret-mono';
+import '@fontsource-variable/atkinson-hyperlegible-mono';
+import '@fontsource/courier-prime';
 import '@fontsource/dejavu-mono';
-import '@fontsource/sixtyfour';
+import '@fontsource/departure-mono';
+import '@fontsource/ibm-plex-mono';
+import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/red-hat-mono';
+import '@fontsource/vt323';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource/ia-writer-quattro';
+import '@fontsource-variable/literata';
 
 import './index.css'
 

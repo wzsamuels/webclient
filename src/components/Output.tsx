@@ -1,6 +1,7 @@
 import DOMPurify from "dompurify";
 import React, { useEffect, useRef, useCallback } from "react";
 import { Line, Settings } from "../types";
+import { alignedFontStyle, getFont, isMonospaced, looksAligned } from "../fonts";
 
 const escapeAngleBrackets = (text: string): string => {
   return text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -23,8 +24,10 @@ const TextWithLinks: React.FC<{ line: Line, settings: Settings }> = ({ line, set
     ADD_TAGS: ['a']
   });
 
+  const needsMonospace = !line.channelName && !isMonospaced(getFont(settings.font)) && looksAligned(line.text);
+
   return (
-    <div className='my-1'>
+    <div className='my-1' style={needsMonospace ? alignedFontStyle : undefined}>
       {settings.colorChannels ?
         (line.channelName && line.color) ? (
           <>
@@ -84,7 +87,7 @@ function Output({ lines, settings } : { lines: Line[], settings: Settings }) {
   }, [lines]);
 
   return (
-    <div ref={containerRef} className='grow overflow-y-auto'>
+    <div ref={containerRef} className='grow overflow-y-auto [tab-size:8]'>
       {lines.map((line, index) => (
         <TextWithLinks settings={settings} key={index} line={line}/>
       ))}

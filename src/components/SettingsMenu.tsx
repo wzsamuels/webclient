@@ -1,21 +1,17 @@
 import { Settings } from "../types";
 import { Dispatch, useState } from 'react';
 import MenuPanel from './MenuPanel';
+import { fonts, fontStyle, isMonospaced } from '../fonts';
 
-const fonts = [
-  "Anonymous Pro",
-  "Azeret Mono Variable",
-  "DejaVu Mono",
-  "Red Hat Mono Variable",  
-  "Roboto Mono Variable",  
-  "Sixtyfour",
-  "VT323"
-]
+const fontGroups = [
+  { name: 'Monospaced', fonts: fonts.filter(isMonospaced) },
+  { name: 'Proportional', fonts: fonts.filter(font => !isMonospaced(font)) },
+];
 
 export default function SettingsMenu({settings, setSettings} : {settings: Settings, setSettings: Dispatch<Settings>}) {
   const [theme, setTheme] = useState<string>(settings.theme)
   const [colorChannels, setColorChannels] = useState(settings.colorChannels)
-  const [font, setFont] = useState(fonts[fonts.findIndex(font => font === settings.font)])
+  const [font, setFont] = useState(settings.font)
 
   const handleThemeChange = (event: React.ChangeEvent<HTMLInputElement>) => { 
     setTheme(event.target.value);
@@ -48,15 +44,17 @@ export default function SettingsMenu({settings, setSettings} : {settings: Settin
           <label htmlFor="color-channels">Color Channels:</label>
           <input type="checkbox" id="color-channels" checked={colorChannels} onChange={handleColorChannelsChange}/>
         </div>
-        <fieldset>
-          <legend>Font:</legend>
-          {fonts.map(name => (
-            <label key={name} className="flex justify-between py-1 pl-4 cursor-pointer hover:text-amber-600" style={{fontFamily: name}}>
-              {name.replace(" Variable", "")}
-              <input type="radio" name="font" value={name} checked={font === name} onChange={() => setFont(name)}/>
-            </label>
-          ))}
-        </fieldset>
+        {fontGroups.map(group => (
+          <fieldset key={group.name}>
+            <legend>{group.name} fonts:</legend>
+            {group.fonts.map(option => (
+              <label key={option.family} className="flex justify-between items-center h-7 pl-4 cursor-pointer hover:text-amber-600" style={fontStyle(option)}>
+                {option.label}
+                <input type="radio" name="font" value={option.family} checked={font === option.family} onChange={() => setFont(option.family)}/>
+              </label>
+            ))}
+          </fieldset>
+        ))}
       </div>
     </MenuPanel>
   )
